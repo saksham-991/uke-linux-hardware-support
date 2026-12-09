@@ -44,14 +44,14 @@ test-front-color: build/uke-front-color
 front-color-srpm: outdir = $(CURDIR)/build/front-color-rpmbuild
 front-color-srpm:
 	top="$$(realpath -m '$(outdir)')"
-	mkdir -p "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild"/{SOURCES,SPECS,SRPMS}
+	mkdir -p "$$top"/{SOURCES,SPECS,SRPMS}
 	tar --sort=name --mtime=@1792270800 --owner=0 --group=0 --numeric-owner \
-	 --transform='s#^#uke-front-color-0.1.0/#' -czf "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SOURCES/uke-front-color-0.1.0.tar.gz" \
+	 --transform='s#^#uke-front-color-0.1.0/#' -czf "$$top/SOURCES/uke-front-color-0.1.0.tar.gz" \
 	 src/front-color.cpp src/front-color-state.hpp src/front-color-file.hpp src/ssc-discovery.cpp src/ssc-sample.cpp \
 	 tests/front-color.cpp packaging/uke-front-color/uke-front-color.spec packaging/systemd/uke-front-color.service \
 	 packaging/systemd/90-uke-front-color.preset docs/FRONT-COLOR.md Makefile LICENSE
-	cp packaging/uke-front-color/uke-front-color.spec "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SPECS/"
-	rpmbuild -bs -v --nodeps --target aarch64 --define "_topdir /work/uke-linux-hardware-support/uke-sensors/build/rpmbuild" "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SPECS/uke-front-color.spec"
+	cp packaging/uke-front-color/uke-front-color.spec "$$top/SPECS/"
+	rpmbuild -bs -v --nodeps --target aarch64 --define "_topdir $$top" "$$top/SPECS/uke-front-color.spec"
 test-proximity-capture:
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -std=c++20 -O2 -Wall -Wextra -Werror $(LDFLAGS) src/ssc-proximity-capture.cpp -o build/uke-proximity-capture
@@ -61,13 +61,13 @@ test-proximity-capture:
 proximity-capture-srpm: outdir = $(CURDIR)/build/proximity-capture-rpmbuild
 proximity-capture-srpm:
 	top="$$(realpath -m '$(outdir)')"
-	mkdir -p "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild"/{SOURCES,SPECS,SRPMS}
+	mkdir -p "$$top"/{SOURCES,SPECS,SRPMS}
 	tar --sort=name --mtime=@1792702800 --owner=0 --group=0 --numeric-owner \
-	 --transform='s#^#uke-proximity-capture-0.1.0/#' -cJf "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SOURCES/uke-proximity-capture-0.1.0.tar.xz" \
+	 --transform='s#^#uke-proximity-capture-0.1.0/#' -cJf "$$top/SOURCES/uke-proximity-capture-0.1.0.tar.xz" \
 	 src/ssc-proximity-capture.cpp src/ssc-discovery.cpp tests/proximity-capture.cpp \
 	 docs/PROXIMITY-CAPTURE.md Makefile LICENSE
-	cp packaging/uke-proximity-capture/uke-proximity-capture.spec "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SPECS/"
-	rpmbuild -bs -v --nodeps --target aarch64 --define "_topdir /work/uke-linux-hardware-support/uke-sensors/build/rpmbuild" "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SPECS/uke-proximity-capture.spec"
+	cp packaging/uke-proximity-capture/uke-proximity-capture.spec "$$top/SPECS/"
+	rpmbuild -bs -v --nodeps --target aarch64 --define "_topdir $$top" "$$top/SPECS/uke-proximity-capture.spec"
 touchscreen-srpm:
 	test -s src/upstream/nt36532-thp/nvt_touch_core.cpp || bash src/fetch-touch-core.sh
 	top="$$(realpath -m build/rpmbuild)"
@@ -171,9 +171,9 @@ local-touch-data:
 	command -v rpmbuild >/dev/null || { echo 'rpmbuild is required for local-touch-data' >&2; exit 2; }
 	top="$$(realpath -m build/local-touch-data-rpm)"
 	src="$$(realpath -m build/local-touch-data-sources)"
-	mkdir -p "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild"/{BUILD,BUILDROOT,RPMS,SRPMS,SOURCES,SPECS} "$$src"
+	mkdir -p "$$top"/{BUILD,BUILDROOT,RPMS,SRPMS,SOURCES,SPECS} "$$src"
 	install -m600 ../xiaomi-uke-firmware/payload/oem-os3.0.304.0/touch/csot/normal.bin "$$src/normal.bin"
 	install -m600 ../xiaomi-uke-firmware/payload/oem-os3.0.304.0/touch/csot/config.ini "$$src/config.ini"
 	install -m600 ../xiaomi-uke-firmware/payload/oem-os3.0.304.0/touch/reference.bin "$$src/reference.bin"
-	cp packaging/uke-local-touch-data.spec "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SPECS/"
-	rpmbuild -bb --nodeps --target aarch64 --define "_topdir /work/uke-linux-hardware-support/uke-sensors/build/rpmbuild" --define "_sourcedir $$src" "/work/uke-linux-hardware-support/uke-sensors/build/rpmbuild/SPECS/uke-local-touch-data.spec"
+	cp packaging/uke-local-touch-data.spec "$$top/SPECS/"
+	rpmbuild -bb --nodeps --target aarch64 --define "_topdir $$top" --define "_sourcedir $$src" "$$top/SPECS/uke-local-touch-data.spec"
